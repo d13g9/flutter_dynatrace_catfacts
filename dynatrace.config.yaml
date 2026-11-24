@@ -1,0 +1,25 @@
+android:
+  config:
+    "dynatrace {
+      configurations {
+        defaultConfig {
+          autoStart{
+            applicationId '669ae313-3e00-4a08-b93d-edae8f351b4c'
+            beaconUrl 'https://bf39977uaa.bf-sprint.dynatracelabs.com/mbeacon'
+          }
+          userOptIn true
+          agentBehavior.startupLoadBalancing true
+        }
+      }
+    }"
+
+ios:
+  config:
+    "<key>DTXApplicationID</key>
+    <string>669ae313-3e00-4a08-b93d-edae8f351b4c</string>
+    <key>DTXBeaconURL</key>
+    <string>https://bf39977uaa.bf-sprint.dynatracelabs.com/mbeacon</string>
+    <key>DTXUserOptIn</key>
+    <true/>
+    <key>DTXStartupLoadBalancing</key>
+    <true/>"
