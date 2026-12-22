@@ -1,4 +1,4 @@
-# shop_list
+# catfacts
 
 A new Flutter project instrumented with Dynatrace
 
