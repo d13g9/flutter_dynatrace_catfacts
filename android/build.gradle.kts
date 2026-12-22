@@ -2,18 +2,21 @@ plugins {
     id("com.dynatrace.instrumentation") version "8.345.1.1003"
 }
 extra["dynatrace.instrumentationFlavor"] = "flutter"
-dynatrace {
-    configurations {
-        create("defaultConfig") {
-            autoStart{
-                applicationId("669ae313-3e00-4a08-b93d-edae8f351b4c")
-                beaconUrl("https://bf39977uaa.bf-sprint.dynatracelabs.com/mbeacon")
-            }
-            userOptIn(true)
-            agentBehavior.startupLoadBalancing(true)
-            sessionReplay.enabled(true)
-        }
-    }
+configure<com.dynatrace.tools.android.dsl.DynatraceExtension> {
+	configurations {
+		create("sampleConfig") {
+			autoStart {
+				applicationId("669ae313-3e00-4a08-b93d-edae8f351b4c")
+				beaconUrl("https://bf39977uaa.bf-sprint.dynatracelabs.com/mbeacon")
+			}
+			userOptIn(true)
+			agentBehavior {
+				startupLoadBalancing(true)
+				startupWithGrailEnabled(true)
+			}
+			sessionReplay.enabled(true)
+		}
+	}
 }
 subprojects {
     afterEvaluate {
